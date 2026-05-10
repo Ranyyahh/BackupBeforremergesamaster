@@ -1,165 +1,53 @@
-﻿@{
-    Layout = "~/Views/Shared/_Layout.cshtml";
-    ViewData["Title"] = "Enterprise List";
-    ViewBag.BodyClass = "product-page";
-}
-
+﻿@model IEnumerable<BizzyQCU.Models.Enterprise>
 
 <div class="product-page-container">
     <div class="floating-header">
-        <h2>CAMPUS <span class="header-highlight">MARKETPLACE</span></h2>
-        <p>Shop from 12+ student enterprises - food, merch, printing, &amp; more.</p>
+        <h2>CAMPUS <span class="header-highlight">ENTERPRISES</span></h2>
+        <p>Shop from 12+ student enterprises — food, merch, printing, services & more.</p>
     </div>
 
     <div class="search-filtering">
         <div class="search-row">
             <div class="searchbox-section">
-                @Html.TextBox("searchString", null, new
-                {
-                    @class = "search-input",
-                    placeholder = "Search for enterprises   ",
-                    id = "productSearch",
-                    autocomplete = "off"
-                })
+                <input type="text" id="productSearch" class="search-input" placeholder="Search for enterprises..." autocomplete="off">
             </div>
 
+            <div class="filter-controls">
+                <select id="categoryFilter" class="filter-dropdown">
+                    <option value="">Category</option>
+                    
+                    <option value="Food business">Food Business</option>
+                    <option value="Product Retail">Product Retail</option>
+                    <option value="Service">Service </option>
+                </select>
 
-            <button class="filter-icon-btn" id="filterToggleBtn" aria-label="Toggle filters">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" width="22" height="22">
-                    <line x1="4" y1="6" x2="20" y2="6" />
-                    <circle cx="14" cy="6" r="2.5" fill="white" />
-                    <line x1="4" y1="12" x2="20" y2="12" />
-                    <circle cx="8" cy="12" r="2.5" fill="white" />
-                    <line x1="4" y1="18" x2="20" y2="18" />
-                    <circle cx="16" cy="18" r="2.5" fill="white" />
-                </svg>
-            </button>
-        </div>
-
-        <div class="filter-section" id="filterSection">
-            @Html.DropDownList("category", new List<SelectListItem>
-        {
-                new SelectListItem { Text = "All Categories", Value = "" },
-                new SelectListItem { Text = "Food",           Value = "food" },
-                new SelectListItem { Text = "Merchandise",    Value = "merch" },
-                new SelectListItem { Text = "Printing",       Value = "printing" },
-                new SelectListItem { Text = "Services",       Value = "services" }
-            }, new { @class = "filter-dropdown", id = "categoryFilter" })
-
-            @Html.DropDownList("popularity", new List<SelectListItem>
-        {
-                new SelectListItem { Text = "Sort by: Recommended", Value = "" },
-                new SelectListItem { Text = "Most Popular",          Value = "high" },
-                new SelectListItem { Text = "Least Popular",         Value = "low" }
-            }, new { @class = "filter-dropdown", id = "popularityFilter" })
+                <select id="popularityFilter" class="filter-dropdown">
+                    <option value="high">Most Popular</option>
+                    <option value="low">Least Popular</option>
+                </select>
+            </div>
         </div>
     </div>
 
     <div class="product-list-wrapper">
         <div class="product-grid-container" id="productGrid">
-
-            <div class="product-card" data-category="food" data-popularity="high" data-price="lowprice"  onclick="window.location.href = '@Url.Action("ViewEnterprise", "Enterprise")'">
-                <div class="product-img-placeholder">
-                    <img src="~/Content/Images/pl_bento.png" />
-                </div>
-                <div class="product-card-info">
-                    <span class="product-store">Enterprise Name</span>
-                    <div class="product-footer">
-                        <button class="enterprise-btn">View Enterprise</button>
+            @foreach (var item in Model)
+            {
+               
+                <div class="product-card" data-category="@item.EnterpriseType.ToLower().Trim()" data-popularity="high">
+                    <div class="product-img-placeholder">
+                        <div class="heart-icon">❤</div>
+                        <img src="~/Content/Images/@item.StoreLogo" alt="Logo" />
+                    </div>
+                    <div class="product-card-info">
+                        <span class="product-store">@item.StoreName</span>
+                        <div class="product-footer">
+                            <button class="enterprise-btn">View Enterprise</button>
+                        </div>
                     </div>
                 </div>
-            </div>
-
-            <div class="product-card" data-category="food" data-popularity="low" data-price="lowprice" onclick="window.location.href = '@Url.Action("ViewEnterprise", "Enterprise")'">
-                <div class="product-img-placeholder">
-                    <img src="~/Content/Images/spasta.png" />
-                </div>
-                <div class="product-card-info">
-                    <span class="product-store">Enterprise Name</span>
-                    <div class="product-footer">
-                        <button class="enterprise-btn">View Enterprise</button>
-                    </div>
-                </div>
-            </div>
-
-            <div class="product-card" data-category="food" data-popularity="high" data-price="lowprice"  onclick="window.location.href = '@Url.Action("ViewEnterprise", "Enterprise")'">
-                <div class="product-img-placeholder">
-                    <img src="~/Content/Images/pl_cf.jpg" />
-                </div>
-                <div class="product-card-info">
-                    <span class="product-store">Enterprise Name</span>
-                    <div class="product-footer">
-                        <button class="enterprise-btn">View Enterprise</button>
-                    </div>
-                </div>
-            </div>
-
-            <div class="product-card" data-category="food" data-popularity="high" data-price="lowprice"  onclick="window.location.href = '@Url.Action("ViewEnterprise", "Enterprise")'">
-                <div class="product-img-placeholder">
-                    <img src="~/Content/Images/pl_slg.jpg" />
-                </div>
-                <div class="product-card-info">
-                    <span class="product-store">Enterprise Name</span>
-                    <div class="product-footer">
-                        <button class="enterprise-btn">View Enterprise</button>
-                    </div>
-                </div>
-            </div>
-
-            <div class="product-card" data-category="food" data-popularity="high" data-price="lowprice"  onclick="window.location.href = '@Url.Action("ViewEnterprise", "Enterprise")'">
-                <div class="product-img-placeholder">
-                    <img src="~/Content/Images/siomai.jpg" />
-                </div>
-                <div class="product-card-info">
-                    <span class="product-store">Enterprise Name</span>
-                    <div class="product-footer">
-                        <button class="enterprise-btn">View Enterprise</button>
-                    </div>
-                </div>
-            </div>
-
-            <div class="product-card" data-category="merch" data-popularity="low" data-price="highprice"  onclick="window.location.href = '@Url.Action("ViewEnterprise", "Enterprise")'">
-                <div class="product-img-placeholder">
-                    <img src="~/Content/Images/toteb.jpeg" />
-                </div>
-                <div class="product-card-info">
-                    <span class="product-store">Enterprise Name</span>
-                    <div class="product-footer">
-                        <button class="enterprise-btn">View Enterprise</button>
-                    </div>
-                </div>
-            </div>
-
-            <div class="product-card" data-category="printing" data-popularity="low" data-price="highprice"  onclick="window.location.href = '@Url.Action("ViewEnterprise", "Enterprise")'">
-                <div class="product-img-placeholder">
-                    <img src="~/Content/Images/qcuprint.jpg" />
-                </div>
-                <div class="product-card-info">
-                    <span class="product-store">Enterprise Name</span>
-                    <div class="product-footer">
-                        <button class="enterprise-btn">View Enterprise</button>
-                    </div>
-                </div>
-            </div>
-
-            <div class="product-card" data-category="food" data-popularity="high" data-price="lowprice"  onclick="window.location.href = '@Url.Action("ViewEnterprise", "Enterprise")'">
-                <div class="product-img-placeholder">
-                    <img src="~/Content/Images/brownie-r.jpg" />
-                </div>
-                <div class="product-card-info">
-                    <span class="product-store">Enterprise Name</span>
-                    <div class="product-footer">
-                        <button class="enterprise-btn">View Enterprise</button>
-                    </div>
-                </div>
-            </div>
-
+            }
         </div>
-        <p class="no-results" id="noResults" style="display:none;">No products found.</p>
+        <p id="noResults" style="display:none; color:white; text-align:center;">No enterprises found.</p>
     </div>
-</div>  
-
-    <!--SCRIPT FOR PRODUCT LIST-->
-    @section scripts {
-        <script src="~/Scripts/ProductPageLogic.js"></script>
-    }
+</div>

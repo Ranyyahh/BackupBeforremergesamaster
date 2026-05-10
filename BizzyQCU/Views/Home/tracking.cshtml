@@ -1,165 +1,276 @@
-﻿@{
-    Layout = null;
-}
+﻿@model BizzyQCU.Models.Order
+@{ Layout = null; }
 
 <!doctype html>
 <html lang="en">
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Live Status | Campus Eats</title>
-    <link rel="stylesheet" href="~/Content/tracking.css" />
+    <title>Tracking | Order #@Model.OrderId</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+        }
+
+        
+        .navbar-global {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 5%;
+            background: white;
+            height: 90px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-sizing: border-box;
+            border-bottom: 5px solid #111FA2;
+        }
+
+            
+            .navbar-global::after {
+                content: '';
+                position: absolute;
+                bottom: -5px;
+                right: 0;
+                width: 25%;
+                height: 5px;
+                background: #FDE047;
+            }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 25px; 
+        }
+
+        .logo-img {
+            height: 55px; 
+            width: auto;
+        }
+
+        .vertical-divider {
+            width: 3px;
+            height: 45px;
+            background: #FDE047;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 35px;
+            margin-left: auto;
+            margin-right: 40px;
+        }
+
+            .nav-links a {
+                text-decoration: none;
+                color: #111FA2;
+                font-weight: 700;
+                text-transform: uppercase;
+                font-size: 14px;
+                letter-spacing: 0.5px;
+            }
+
+                .nav-links a:hover {
+                    color: #5478FF;
+                }
+
+        .user-icons {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .icon-cart {
+            width: 35px;
+            cursor: pointer;
+        }
+
+        
+        .profile-link {
+            text-decoration: none;
+            display: block;
+        }
+
+        .user-profile-circle {
+            width: 50px;
+            height: 50px;
+            background: #111FA2;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 10px;
+            font-weight: bold;
+            transition: background 0.2s;
+        }
+
+            .user-profile-circle:hover {
+                background: #0a136b;
+            }
+
+            .user-profile-circle svg {
+                width: 28px;
+                fill: white;
+            }
+
+        
+        .main-container {
+            display: flex;
+            min-height: calc(100vh - 95px);
+        }
+
+        .left-panel {
+            flex: 1;
+            background: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding-left: 8%;
+        }
+
+        .right-panel {
+            flex: 1.5;
+            background: linear-gradient(135deg, #FDE047 0%, #111FA2 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 40px;
+        }
+
+        .status-text {
+            color: #111FA2;
+            font-size: 56px;
+            font-weight: 900;
+            margin: 0;
+        }
+
+        .order-id-label {
+            color: #9CA3AF;
+            font-size: 18px;
+            margin-bottom: 20px;
+        }
+
+        .progress-bar-container {
+            width: 70%;
+            height: 10px;
+            background: #E5E7EB;
+            border-radius: 5px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: #5478FF;
+            border-radius: 5px;
+        }
+
+        .tracking-card {
+            background: white;
+            border-radius: 25px;
+            padding: 30px;
+            width: 80%;
+            max-width: 500px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 15px rgba(0,0,0,0.1);
+        }
+
+        .card-label {
+            color: #5478FF;
+            font-size: 12px;
+            font-weight: 800;
+            margin-bottom: 5px;
+        }
+
+        .card-value {
+            color: #111FA2;
+            font-size: 22px;
+            font-weight: 800;
+        }
+
+        .note-box {
+            background: #FFFBEB;
+            padding: 10px;
+            border-radius: 8px;
+            font-style: italic;
+            color: #B45309;
+            margin-top: 10px;
+        }
+
+        .reorder-btn {
+            background: #111FA2;
+            color: white;
+            border: none;
+            padding: 15px 25px;
+            border-radius: 12px;
+            font-weight: 800;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 15px;
+        }
+    </style>
 </head>
 <body>
-    <div class="navbar-global">
-        <div class="logo">
-            <a href="/"><img src="@Url.Content("~/Content/Images/Logo.png")" alt="logo"></a>
+
+    <nav class="navbar-global">
+        <div class="logo-section">
+            <img src="~/Content/Images/logo.png" class="logo-img" alt="BizzyQCU" />
+            <div class="vertical-divider"></div>
         </div>
-        <div class="divider"></div>
+
         <div class="nav-links">
-            <a href="#"  onclick="window.location.href = '@Url.Action("Homepage", "Home")'">HOME</a>
-            <a href="#"  onclick="window.location.href = '@Url.Action("ProductList", "ProductList")'">PRODUCTS</a>
-            <a href="#"  onclick="window.location.href = '@Url.Action("EnterpriseList", "EnterpriseList")'">ENTERPRISES</a>
-            <a href="#"  onclick="window.location.href = '@Url.Action("About", "Home")'">ABOUT US</a>
+            <a href="@Url.Action("ProductList", "ProductList")">PRODUCTS</a>
+            <a href="@Url.Action("EnterpriseList", "EnterpriseList")">ENTERPRISES</a>
+            <a href="@Url.Action("History", "Home")">TRACK ORDER</a>
+            <a href="@Url.Action("About", "Home")">ABOUT US</a>
         </div>
-        <div class="right-icons">
-            <div class="cart-icon">
-                <a href="#"><img src="@Url.Content("~/Content/Images/cart-icon.png")" alt="Cart"  onclick="window.location.href = '@Url.Action("tracking", "Home")'"></a>
+
+        <div class="user-icons">
+            <a href="@Url.Action("History", "Home")">
+                <img src="~/Content/Images/cart-icon.png" class="icon-cart" alt="Cart" />
+            </a>
+
+            <a href="@Url.Action("UserProfile", "Profile")" class="profile-link">
+                <div class="user-profile-circle" title="View Profile">
+                    <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" /></svg>
+                </div>
+            </a>
+        </div>
+    </nav>
+
+    <div class="main-container">
+        <div class="left-panel">
+            <h1 class="status-text">@Model.Status.ToLower()</h1>
+            <div class="order-id-label">Order #QCU-@Model.OrderId</div>
+            <div class="progress-bar-container">
+                <div class="progress-fill" style="width: @(Model.Status.ToLower() == "completed" ? "100%" : "50%")"></div>
             </div>
-            <div class="account-icon">
-                <img src="@Url.Content("~/Content/Images/account-icon.png")" alt="Account"  onclick="window.location.href = '@Url.Action("UserProfile", "Profile")'">
+        </div>
+
+        <div class="right-panel">
+            <div class="tracking-card">
+                <div class="card-label">YOUR LOCATION</div>
+                <div class="card-value">@Model.CustomerLocation</div>
+                <div class="note-box">"@Model.OrderNote"</div>
+            </div>
+
+            <div class="tracking-card">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <div>
+                        <div class="card-label">TOTAL PAID</div>
+                        <div class="card-value" style="font-size: 28px;">₱@Model.TotalAmount.ToString("N2")</div>
+                    </div>
+                </div>
+                @using (Html.BeginForm("Reorder", "Home", new { id = Model.OrderId }, FormMethod.Post))
+                {
+                    <button type="submit" class="reorder-btn">REORDER THIS ITEM</button>
+                }
             </div>
         </div>
     </div>
 
-    <header class="glass-header">
-        <div class="header-left">
-            <button class="back-btn" onclick="window.location.href = '@Url.Action("ProductList", "ProductList")'">
-                <svg viewBox="0 0 24 24" style="width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 3;">
-                    <path d="M15 18l-6-6 6-6" />
-                </svg>
-            </button>
-        </div>
-        <div class="header-center">
-            <img src="~/Content/images/bizzyqcu logo.png" alt="BizzyQCU Logo" class="main-logo" />
-        </div>
-        <div class="header-right">
-            <button class="menu-btn">
-                <div class="hamburger-line"></div>
-                <div class="hamburger-line"></div>
-                <div class="hamburger-line"></div>
-            </button>
-        </div>
-    </header>
-
-    <section class="top-status-bar">
-        <div class="progress-info">
-            <div class="status-icon-main pulse">🍳</div>
-            <div style="flex: 1">
-                <strong style="font-size: 18px; display: block">Preparing Order</strong>
-                <span style="font-size: 12px; color: var(--text-muted)">ETA: 10:55 AM</span>
-            </div>
-            <div class="eta-bubble">
-                <span class="number">8</span>
-                <small style="font-size: 8px; font-weight: 800">MINS</small>
-            </div>
-        </div>
-
-        <div class="progress-track">
-            <div class="progress-fill" style="width: 45%"></div>
-            <div class="check-node done" style="left: 0%"></div>
-            <div class="check-node active" style="left: 45%"></div>
-            <div class="check-node" style="left: 100%"></div>
-        </div>
-        <div class="order-status-id-container">
-            <h2 class="order-id-main">Order #QCU-9821</h2>
-            <span class="live-status-subtext">LIVE STATUS</span>
-        </div>
-    </section>
-
-    <main style="padding: 20px">
-        <button class="history-center-btn" onclick="window.location.href = '@Url.Action("history", "Home")'">
-            <svg viewBox="0 0 24 24"
-                 style="
-            width: 20px;
-            height: 20px;
-            fill: none;
-            stroke: currentColor;
-            stroke-width: 3;
-          ">
-                <path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-            </svg>
-            Check Previous Orders
-        </button>
-
-        <div class="info-pill">
-            <div class="info-label">
-                <svg viewBox="0 0 24 24"
-                     style="
-              width: 12px;
-              height: 12px;
-              fill: none;
-              stroke: currentColor;
-              stroke-width: 3;
-            ">
-                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z" />
-                    <circle cx="12" cy="10" r="3" />
-                </svg>
-                Your Location
-            </div>
-            <div class="info-value">Room IL603</div>
-            <div class="note-box" style="margin-top: 10px">
-                <strong>Note:</strong> "Bring change for 100 pesos"
-            </div>
-        </div>
-
-        <div style="
-          font-size: 11px;
-          font-weight: 800;
-          text-transform: uppercase;
-          margin-bottom: 10px;
-          color: lightgray;
-        ">
-            Order Details
-        </div>
-
-        <div class="order-details-card">
-            <div class="detail-item">
-                <span>1x Special Siomai Rice</span>
-                <span>₱55.00</span>
-            </div>
-            <div class="detail-item">
-                <span>1x Iced Coffee (Small)</span>
-                <span>₱30.00</span>
-            </div>
-            <div class="detail-total">
-                <span>Total Paid</span>
-                <span>₱85.00</span>
-            </div>
-        </div>
-
-        <div style="
-          font-size: 11px;
-          font-weight: 800;
-          text-transform: uppercase;
-          color: lightgray;
-          margin-bottom: 10px;
-        ">
-            Your Courier
-        </div>
-
-        <div class="courier-card-static">
-            <div class="courier-avatar">JT</div>
-            <div style="flex: 1">
-                <h4 style="margin: 0">Jediael Tangonan</h4>
-                <p style="margin: 2px 0; font-size: 11px; color: var(--text-muted)">
-                    BSIT-2D • Student Courier
-                </p>
-            </div>
-            <div style="display: flex; gap: 8px">
-                <button class="c-btn-filled" onclick="window.location.href = '@Url.Action("Chatroom", "Chatroom")">💬</button>
-            </div>
-        </div>
-    </main>
 </body>
 </html>

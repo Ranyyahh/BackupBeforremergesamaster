@@ -182,6 +182,8 @@
     <Compile Include="Models\Admin\Feedback.cs" />
     <Compile Include="Models\Admin\ViewEnterprise.cs" />
     <Compile Include="Models\Admin\ViewListing.cs" />
+    <Compile Include="Models\Order.cs" />
+    <Compile Include="Models\Enterprise.cs" />
     <Compile Include="Models\Landingpage\Enterprises.cs" />
     <Compile Include="Models\Landingpage\SimpleDb.cs" />
     <Compile Include="Models\Landingpage\Students.cs" />
