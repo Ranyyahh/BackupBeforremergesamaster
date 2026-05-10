@@ -1,32 +1,226 @@
 ﻿@model IEnumerable<BizzyQCU.Models.Order>
 @{
-    Layout = "~/Views/Shared/_Layout.cshtml";
+    Layout = null;
 }
-<link rel="stylesheet" href="~/Content/trackingstyle.css" />
 
-<div class="split-wrapper">
-    <div class="sidebar-fixed">
-        <h1 class="order-number" style="margin-top:20px;">History</h1>
-        <p class="live-indicator">ALL ORDERS</p>
-    </div>
-
-    <div class="scrollable-area">
-        @foreach (var order in Model)
-        {
-            <div class="glass-card" style="margin-bottom:15px;">
-                <div class="history-card-header">
-                    <div>
-                        <h4 class="status-title" style="font-size:22px;">@order.StoreName</h4>
-                        <span class="status-subtitle">@order.OrderDate.ToString("MMM dd, h:mm tt")</span>
-                    </div>
-                    <span class="badge-completed">@order.Status</span>
-                </div>
-                <div style="display:flex; justify-content:space-between; align-items:center; margin-top:15px;">
-                    <span style="color:#111FA2; font-weight:900; font-size:24px;">₱@order.TotalAmount.ToString("N2")</span>
-                   
-                    <a href="@Url.Action("Tracking", "Home", new { id = order.OrderId })" class="btn-primary" style="text-decoration:none; padding:10px 20px; background:#111FA2; color:white; border-radius:8px;">Details</a>
-                </div>
-            </div>
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Order History | BizzyQCU</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            overflow: hidden;
         }
+
+        .navbar-global {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 5%;
+            background: white;
+            height: 90px;
+            border-bottom: 5px solid #111FA2;
+            box-sizing: border-box;
+        }
+
+        .logo-img {
+            height: 55px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #111FA2;
+            font-weight: 700;
+            margin-left: 25px;
+            font-size: 14px;
+        }
+
+        .main-wrapper {
+            display: flex;
+            height: calc(100vh - 90px);
+        }
+
+        .sidebar-left {
+            flex: 1;
+            background: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding-left: 8%;
+        }
+
+        .scrollable-right {
+            flex: 1.5;
+            background: linear-gradient(135deg, #FDE047 0%, #111FA2 100%);
+            padding: 40px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .history-title {
+            color: #111FA2;
+            font-size: 56px;
+            font-weight: 900;
+            margin: 0;
+        }
+
+        .sub-label {
+            color: #5478FF;
+            font-weight: 800;
+            letter-spacing: 2px;
+        }
+
+        .order-card {
+            background: white;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 550px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        .store-name {
+            color: #111FA2;
+            font-size: 22px;
+            font-weight: 800;
+            margin: 0;
+        }
+
+        .order-date {
+            color: #6B7280;
+            font-size: 13px;
+        }
+
+        .status-badge {
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .status-completed {
+            background: #DCFCE7;
+            color: #166534;
+        }
+
+        .status-preparing {
+            background: #FEF9C3;
+            color: #854D0E;
+        }
+
+        .status-cancelled {
+            background: #FEE2E2;
+            color: #991B1B;
+        }
+
+        .price-text {
+            color: #111FA2;
+            font-size: 24px;
+            font-weight: 900;
+            margin-top: 10px;
+        }
+
+        .reorder-btn {
+            background: #111FA2;
+            color: white;
+            border: none;
+            padding: 10px 30px;
+            border-radius: 10px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: 0.2s;
+            text-transform: uppercase;
+            margin-top: 10px;
+        }
+
+            .reorder-btn:hover {
+                background: #1E3A8A;
+                transform: scale(1.02);
+            }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar-global">
+        <img src="~/Content/Images/logo.png" class="logo-img" />
+        <div class="nav-links">
+            <a href="@Url.Action("ProductList", "ProductList")">HOME</a>
+            <a href="@Url.Action("ProductList", "ProductList")">PRODUCTS</a>
+            <a href="@Url.Action("EnterpriseList", "EnterpriseList")">ENTERPRISES</a>
+            <a href="@Url.Action("About", "Home")">ABOUT US</a>
+        </div>
+    </nav>
+
+    <div class="main-wrapper">
+        <div class="sidebar-left">
+            <h1 class="history-title">History</h1>
+            <div class="sub-label">ALL ORDERS</div>
+        </div>
+
+        <div class="scrollable-right">
+            @foreach (var order in Model)
+            {
+                <div class="order-card">
+                    <div class="card-header">
+                        <div>
+                            <h3 class="store-name">@order.StoreName</h3>
+                            <span class="order-date">@order.OrderDate.ToString("MMM dd, h:mm tt")</span>
+                        </div>
+                        <span class="status-badge status-@(order.Status.ToLower())">
+                            @order.Status
+                        </span>
+                    </div>
+
+                    <div style="display:flex; justify-content: space-between; align-items: center; margin-top: 15px;">
+                        <div class="price-text">₱@order.TotalAmount.ToString("N2")</div>
+
+                        @* Updated to pass OrderId *@
+                        <button type="button" class="reorder-btn"
+                                onclick="handleReorder('@order.StoreName', @order.TotalAmount, @order.OrderId)">
+                            Reorder
+                        </button>
+                    </div>
+                </div>
+            }
+        </div>
     </div>
-</div>
+
+    <script>
+    // Inside your script tag in History.cshtml
+function handleReorder(storeName, total, orderId) {
+    // 1. Completely wipe old data
+    localStorage.clear();
+
+    // 2. Create the new cart object matching what Bookstore needs
+    const reorderData = [{
+        ProductName: "Reorder: " + storeName,
+        UnitPrice: parseFloat(total),
+        Quantity: 1,
+        EnterpriseName: storeName,
+        Id: orderId
+    }];
+
+    localStorage.setItem('cart', JSON.stringify(reorderData));
+
+    // 3. Redirect to the specific reorder URL
+    window.location.href = '/Checkout/Checkout?reorderId=' + orderId;
+}
+    </script>
+
+</body>
+</html>

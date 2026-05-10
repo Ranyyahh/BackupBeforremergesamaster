@@ -8,11 +8,17 @@ function getImageUrl(filename) { return LOCAL_IMAGE_BASE + filename; }
 
 let cartItems = [];
 
+// Checkout.js
 function loadInitialCart() {
-    cartItems = [
-        { Id: 1, EnterpriseName: "QCU Enterprise", ProductName: "Pasta Verde", UnitPrice: 67, Quantity: 1, ImageUrl: getImageUrl(productImageMap['Pasta Verde']) },
-        { Id: 2, EnterpriseName: "QCU Enterprise", ProductName: "Pasta Verde Filipino Style Spag", UnitPrice: 67, Quantity: 3, ImageUrl: getImageUrl(productImageMap['Pasta Verde Filipino Style Spag']) }
-    ];
+    const savedCart = localStorage.getItem('cart');
+
+    if (savedCart) {
+        
+        cartItems = JSON.parse(savedCart);
+    } else {
+        
+        cartItems = [];
+    }
     renderCart();
 }
 
